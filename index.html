@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quay — licence checks and signed updates for Polar</title>
+  <meta name="description" content="Quay is a self-hosted WordPress plugin that checks Polar licence keys and serves signed plugin and theme updates. $99 USD, one-time. GPL-2.0-or-later.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://lollafox.github.io/quay-site/">
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --rule: #d6d3d1;
+      --paper: #faf7f2;
+      --card: #ffffff;
+      --accent: #1d4e4a;
+      --accent-hover: #163d3a;
+      --focus: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 0.5rem 1rem;
+    }
+    .skip:focus { left: 0.5rem; z-index: 10; }
+    header, main, footer { width: min(44rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    header { padding: 2.5rem 0 1.5rem; }
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 1.25rem 0 0.75rem;
+    }
+    .lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.5rem; }
+    .buy {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.7rem 1.1rem;
+      border-radius: 0.4rem;
+    }
+    .buy:hover { background: var(--accent-hover); color: #fff; }
+    .price {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0.75rem 0 0;
+    }
+    section { padding: 0.5rem 0 1.25rem; border-top: 1px solid var(--rule); }
+    h2 {
+      font-size: 1.15rem;
+      margin: 1.25rem 0 0.6rem;
+      letter-spacing: -0.02em;
+    }
+    p, li { margin: 0 0 0.75rem; }
+    ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 0.5rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.98rem;
+    }
+    footer {
+      padding: 1.5rem 0 3rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    code {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="brand">
+      <span>Quay</span>
+      <span>LollaBox</span>
+    </div>
+    <h1>Licence checks and signed updates, on your own WordPress site.</h1>
+    <p class="lede">Quay is a self-hosted WordPress plugin. Polar handles checkout, tax, and licence keys. Quay checks the key and serves a signed zip for plugin and theme updates.</p>
+    <a class="buy" href="https://buy.polar.sh/polar_cl_9U6TNX2HvHiSN1MPxRW6FkmqEL7OPuMEyw5Pd42Tc9M">Buy Quay for $99 USD</a>
+    <p class="price">One-time payment. Licensed under GPL-2.0-or-later.</p>
+  </header>
+  <main id="content">
+    <section>
+      <h2>What it does</h2>
+      <ul>
+        <li>Runs on the seller’s WordPress site. It is not a hosted service.</li>
+        <li>Checks Polar licence keys, then returns a signed download URL for the matching plugin or theme zip.</li>
+        <li>Signed links stay valid for 36 hours by default, which is longer than WordPress’s update transient of about 12 hours.</li>
+        <li>Answers the <code>/wp-json/lsq/v1</code> routes that some customer sites may already call. If a customer site already talks to your domain on those routes, a server-side swap can keep dashboard updates working. This is not a claim that every Lemon Squeezy plugin uses those routes.</li>
+        <li>Existing key strings can be imported and honoured during a grace period you set.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Independence and licence</h2>
+      <p class="note">Quay is an independent implementation of that public update HTTP API. It is not affiliated with, endorsed by, or part of Lemon Squeezy. The plugin is licensed under the GNU General Public License, version 2 or later.</p>
+    </section>
+    <section>
+      <h2>Requirements and setup</h2>
+      <ul>
+        <li>WordPress 6.2 or later, and PHP 8.1 or later.</li>
+        <li>A Polar organisation, and an organisation access token with the <code>license_keys:write</code> scope.</li>
+        <li>Upload the <code>quay</code> folder to <code>/wp-content/plugins/</code>, activate it, add the organisation id and token, then add a package and upload its zip.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Price</h2>
+      <p>$99 USD, paid once, through Polar. Polar is the merchant of record for the checkout. There is no subscription fee for the plugin itself.</p>
+      <p><a href="https://buy.polar.sh/polar_cl_9U6TNX2HvHiSN1MPxRW6FkmqEL7OPuMEyw5Pd42Tc9M">Open the checkout</a></p>
+    </section>
+    <section>
+      <h2>Who makes it</h2>
+      <p>Quay is made by Alvin (Yang Ruchen) and sold under the LollaBox name. For questions about the plugin, email <a href="mailto:yangruchenalvin@gmail.com">yangruchenalvin@gmail.com</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 Alvin (Yang Ruchen), LollaBox. Quay is not affiliated with Lemon Squeezy.</p>
+  </footer>
+</body>
+</html>
